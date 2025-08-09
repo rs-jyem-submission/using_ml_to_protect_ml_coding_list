@@ -1,0 +1,22 @@
+syntax = "proto3";
+
+package unary;
+
+message Message {
+  string message = 1;
+  bytes model_request = 2
+  ;
+}
+
+message MessageResponse {
+  string message = 1;
+  bool received = 2;
+  bytes model_response = 3;
+}
+
+service Unary {
+  // A simple RPC.
+  //
+  // Obtains the MessageResponse at a given position.
+  rpc GetServerResponse(Message) returns (MessageResponse) {}
+}

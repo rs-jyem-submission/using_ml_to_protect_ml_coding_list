@@ -1,0 +1,88 @@
+syntax = "proto3";
+
+package distributed_system;
+
+message FedMessageRequest {
+  string message = 1;
+  bytes model_request = 2;
+  string unique_id = 3;
+  optional int32 client_id = 4;
+  optional int32 epoch=5;
+  optional int32 epochs=6;
+  repeated float acc_train_collect_user =7;
+  repeated float loss_train_collect_user =8;
+  repeated float acc_test_collect_user =9;
+  repeated float loss_test_collect_user =10;
+}
+
+message FedMessageResponse {
+  string message = 1;
+  bool received = 2;
+  bytes model_response = 3;
+  string unique_id = 4;
+}
+
+// optional means if fields e.g. iteration has 0 value it will be still sent.
+// normally field with value =0  is eliminated if not optional
+message MainServerMessageRequest {
+  string message = 1;
+  bytes model_request_client_fx = 2;
+  bytes model_request_labels = 3;
+  optional int32 iteration = 4;
+  optional int32 loc_epochs = 5;
+  optional int32 idx = 6;
+  optional int32 len_batch = 7;
+  optional int32 epochs = 8;
+  optional int32 epoch = 9;
+}
+
+message MainServerMessageResponse {
+  string message = 1;
+  bool received = 2;
+  bytes model_response = 3;
+  optional float accuracy = 4;
+  optional float loss = 5;
+}
+
+message MainServerEvaluateMessageRequest {
+  string message = 1;
+  bytes model_request_client_fx = 2;
+  bytes model_request_labels = 3;
+  optional int32 idx = 4;
+  optional int32 len_batch = 5;
+  optional int32 ell = 6;
+  optional int32 epochs = 8;
+  optional int32 epoch = 9;
+}
+
+message MainServerEvaluateMessageResponse {
+  string message = 1;
+  bool received = 2;
+  optional float test_accuracy = 4;
+  optional float test_loss = 5;
+}
+
+message PreFedMessageRequest {
+  string message = 1;
+  bytes model_request = 2;
+
+}
+
+message PreFedMessageResponse {
+  string message = 1;
+  bool received = 2;
+  bytes model_response = 3;
+
+}
+
+service Unary {
+  // A simple RPC.
+  //
+  // Obtains the MessageResponse at a given position.
+  rpc GetFedServerResponse(FedMessageRequest) returns (FedMessageResponse) {}
+  rpc GetMainServerResponse(MainServerMessageRequest)
+      returns (stream MainServerMessageResponse) {}
+  rpc GetMainServerEvaluateResponse(MainServerEvaluateMessageRequest)
+      returns (MainServerEvaluateMessageResponse) {}
+  rpc GetPreFedServerResponse(PreFedMessageRequest) returns (PreFedMessageResponse) {}
+}

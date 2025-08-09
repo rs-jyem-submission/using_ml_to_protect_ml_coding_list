@@ -1,0 +1,12 @@
+numpy
+torch
+pandas
+scikit-learn
+torchvision
+matplotlib
+openpyxl
+grpcio
+grpcio-tools
+stable-baselines3
+gym
+shimmy

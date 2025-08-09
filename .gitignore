@@ -1,0 +1,7 @@
+venv311/*
+distributed_system/prepared_data/*
+distributed_system/data/*
+distributed_system/plots_fed_server/*
+*.pyc
+venv3/*
+venv/*
